@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="text-align:center; padding:40px 20px;">
+  <div class="hero-card fade-up" style="max-width:600px; margin:auto;">
+    <h1 class="hero-title" style="font-size:2rem; margin-bottom:10px;">
+      Login as a Student or Admin
+    </h1>
+    <p class="hero-sub" style="color:#666; font-size:1.1rem; margin-bottom:20px;">
+      Quick & Secure Fee Portal
+    </p>
+
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:30px;">
+      <a class="btn primary" href="{{ url_for('student_login') }}">Student Login</a>
+      <a class="btn ghost" href="{{ url_for('admin_login') }}">Admin Login</a>
+    </div>
+
+  
+  </div>
+</section>
+{% endblock %}

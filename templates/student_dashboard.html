@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="margin-top:20px;">
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div class="kicker">Student</div>
+        <h2>Welcome, {{ name }}</h2>
+        <div class="muted small">Your Payment Details</div>
+      </div>
+      <div>
+        <a class="btn ghost" href="{{ url_for('index') }}">Back to site</a>
+      </div>
+    </div>
+
+    <table class="table" aria-live="polite">
+      <tr>
+        <th>Registration No</th>
+        <td>{{ reg_no }}</td>
+      </tr>
+      <tr>
+        <th>Name</th>
+        <td>{{ name }}</td>
+      </tr>
+      <tr>
+        <th>Fees</th>
+        <td>₹{{ fees }}</td>
+      </tr>
+    </table>
+
+    
+       <a id="pay-link"
+   href="{{ upi_link }}"
+   class="btn primary"
+   style="margin-top:20px; display:inline-block;">
+   Pay with GPay / UPI
+       </a>
+
+
+    <div id="qr-container" style="display:none; text-align:center; margin-top:20px;">
+        <p>Scan this QR code with any UPI app:</p>
+        <img id="qr-code" src="" alt="UPI QR Code" style="width:200px; height:200px;">
+    </div>
+  </div>
+</div>
+
+<script>
+    const payLink = document.getElementById("pay-link");
+    const qrContainer = document.getElementById("qr-container");
+    const qrCodeImg = document.getElementById("qr-code");
+
+    // Detect desktop (non-mobile)
+    if (!/Mobi|Android/i.test(navigator.userAgent)) {
+        payLink.addEventListener("click", function (event) {
+            event.preventDefault();
+            const upiUrl = this.href;
+            const qrApi = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(upiUrl);
+            qrCodeImg.src = qrApi;
+            qrContainer.style.display = "block";
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ title or "Fee Portal" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header" role="banner" aria-label="Main header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">F</div>
+        <div>
+          <div style="font-weight:700;">FeePortal</div>
+          <div class="small muted">IV YEAR CSE EXAM FEE PORTAL</div>
+        </div>
+      </div>
+      <nav class="nav" role="navigation" aria-label="Primary">
+        <a href="{{ url_for('index') }}" class="btn">Home</a>
+        <a href="{{ url_for('student_login') }}" class="btn">Student</a>
+        <a href="{{ url_for('admin_login') }}" class="btn">Admin</a>
+        <button id="theme-toggle" class="btn ghost" aria-label="Toggle color theme">Toggle theme</button>
+      </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer" role="contentinfo">
+<div style="margin-top:30px; text-align:center; color:#777; font-size:0.9rem;">
+    Developed by <strong>Mrbi</strong> | © 2025
+  </div>    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="margin-top:20px;">
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div class="kicker">Admin</div>
+        <h2>All Students</h2>
+      </div>
+      <div>
+        <a class="btn ghost" href="{{ url_for('index') }}">Back to site</a>
+      </div>
+    </div>
+
+    <table class="table" aria-live="polite">
+      <thead>
+        <tr>
+          <th>Reg No</th>
+          <th>Name</th>
+          <th>DOB</th>
+          <th>Fees</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.reg_no }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.dob }}</td>
+          <td>₹{{ s.fees }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
